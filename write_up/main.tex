@@ -120,13 +120,13 @@ We also use orbits 1 and 52 for comparison.
 \label{sec:study}
 
 We restrict the study area (\SI{74.5}{\kilo\metre\squared}) to moorland peat using a mask on the \SI{10}{\metre} Sentinel-1 grid.
-A pixel is kept if it lies on peat in the England Peat Map \cite{nePeatMap} and is not flagged there as improved grassland, afforested land, woodland or a linear feature, is not tree cover, open water or built-up land in ESA WorldCover 2021 \cite{zanaga2022}, and is not radar-dark water (temporal-mean VV below \SI{-18}{\deci\bel} in every orbit).
+A pixel is kept if it lies on peaty soil (deep, shallow or with peaty pockets) in Natural England's 2008 Peat Layer \cite{nePeatMap} and is not flagged there as improved grassland, afforested land, broadleaved or mixed woodland, or removed or developed land (landfill, quarries, urban areas and buffered roads), is not tree cover, open water or built-up land in ESA WorldCover 2021 \cite{zanaga2022}, and is not radar-dark water (temporal-mean VV below \SI{-18}{\deci\bel} in every orbit).
 Trees and water are buffered by \SI{20}{\metre}.
 The mask keeps \SI{38.8}{\kilo\metre\squared}, or 52\% of the original bounding box area (Fig.~\ref{fig:trendmap}).
 
 From the Peatland Restoration Register we chose the area east of Crowdy Reservoir (\ang{50.62}\,N, \ang{4.62}\,W), where restoration began in March 2023.
 The restoration patch is the part of the Crowdy polygon inside the mask (\SI{47.5}{\hectare}).
-We also identified a contiguous control area of the same size, about \SI{2}{\kilo\metre} to the south-east, which is at least \SI{200}{\metre} from the Crowdy polygon, avoids all other restoration sites, and has similar elevation (mean \SI{291}{\metre}, against \SI{282}{\metre}, from the Copernicus GLO-30 DEM \cite{copdem}) and peat depth (100\% deep peat, against 95\%).
+We also identified a contiguous control area of the same size, about \SI{2}{\kilo\metre} to the south-east, which is at least \SI{200}{\metre} from the Crowdy polygon, avoids all other restoration sites, and has similar elevation (mean \SI{291}{\metre}, against \SI{282}{\metre}, from the Copernicus GLO-30 DEM \cite{copdem}) and peat depth (100\% deep peaty soil in the 2008 Peat Layer, against 95\%).
 The control was selected using only these properties.
 
 \subsection{Trend estimation}
@@ -257,8 +257,9 @@ Sentinel-1 data: Copernicus Sentinel data 2023--2024 \cite{torres2012}.
 
 
   \bibitem{nePeatMap}
-  Natural England, ``England Peat Map'': \emph{England Peat Status, GHG and C
-  Storage} (\copyright{} BGS \& NSRI) and \emph{Peatland Restoration Register},
+  Natural England, \emph{England Peat Status, GHG and C Storage} (the 2008 Peat
+  Layer; \copyright{} BGS \& NSRI; Non-Commercial Government Licence) and
+  \emph{England Peat Map Peatland Restoration Register},
   Natural England open data (ArcGIS feature services),
   \url{https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services},
   accessed 25 Nov 2026.
