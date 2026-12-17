@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Download England Peat Map layers (Natural England open data) for the study box.
+"""Download Natural England peat layers (open data) for the study box.
 
-  peat_status.geojson          England Peat Status, GHG and C storage (peat extent,
-                               depth class `PSL`, land-use/vegetation class `new_pho`)
+  peat_status.geojson          England Peat Status, GHG and C storage: Natural England's
+                               2008 Peat Layer (not the 2025 England Peat Map). Peat
+                               extent and depth class `PSL`, status flags (IMP, AFF,
+                               WOD, REM, ...) and `new_pho`, the peat habitat of origin
+                               (not current land use). Field definitions: "Peat data
+                               headers.xls" on the dataset's data.gov.uk record
   restoration_register.geojson England Peat Map Peatland Restoration Register
   restoration_sites.csv        one row per register record: name, scheme, dates, area,
                                land use and restoration stage, grid reference
 
-Both come from Natural England's ArcGIS Online feature services (Open Government
-Licence; peat status © BGS & NSRI). Geometries are WGS84 GeoJSON.
+Both come from Natural England's ArcGIS Online feature services. Licences: peat
+status, Non-Commercial Government Licence (© BGS & NSRI); restoration register,
+assumed Open Government Licence (not yet confirmed). Geometries are WGS84 GeoJSON.
 
     python code/download_peat_map.py
 """

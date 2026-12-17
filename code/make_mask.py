@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Build the moorland-peat analysis mask on the Sentinel-1 grid.
 
-A 10 m pixel is kept if it lies on peat in the England Peat Map (deep or shallow
-peaty soils) and is not:
-  - improved grassland (IMP), afforested (AFF), woodland (WOD) or REM-flagged
-    (linear features: roads, tracks) in the England Peat Map status layer;
+A 10 m pixel is kept if it lies on peaty soil in Natural England's 2008 Peat Layer
+(the "England Peat Status GHG and C storage" service; any `PSL` class: deep, shallow
+or peaty pockets; not the 2025 England Peat Map) and is not flagged in that layer as:
+  - improved grassland (IMP), afforested (AFF), broadleaved or mixed woodland (WOD),
+    or removed or developed (REM: landfill, quarries, urban areas and buffered roads);
+and is not:
   - tree cover, built-up or open water in ESA WorldCover 2021;
   - radar-dark water: temporal-mean VV below -18 dB in every orbit (reservoir and
     flooded-pit margins).

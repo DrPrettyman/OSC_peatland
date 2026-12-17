@@ -74,20 +74,24 @@ python code/download_s1.py
 Land-cover, peat and elevation layers used to build the moorland-peat mask, saved to `code/data/ancillary/`. Earth Engine layers are exported directly onto the Sentinel-1 grid (EPSG:27700, 10 m); peat-map polygons are rasterised onto the same grid by `make_mask.py`.
 
 ```bash
-python code/download_peat_map.py    # England Peat Map layers (no Earth Engine needed)
+python code/download_peat_map.py    # 2008 Peat Layer and Peatland Restoration Register (no Earth Engine needed)
 python code/download_ancillary.py   # WorldCover, Dynamic World, DEM (needs Earth Engine)
 python code/make_mask.py            # build code/data/ancillary/peat_mask.tif
 ```
 
 | Layer | Source | How obtained | Used for |
 | --- | --- | --- | --- |
-| **England Peat Map: Peat Status, GHG and C storage** | Natural England; layer marked "© BGS & NSRI" | Natural England open-data ArcGIS feature service, queried by bounding box (`download_peat_map.py`) | Peat extent (shallow vs deep peaty soils) and land-use flags: improved grassland (IMP), afforested (AFF), woodland (WOD), linear features (REM) |
-| **England Peat Map: Peatland Restoration Register** | Natural England (compiled from EA, Nature for Climate grant scheme, Countryside Stewardship records) | Same service | Restoration polygons and start dates (Priddicombe, Crowdy, Stanning Hill, Stannon South); point records plotted with 1 km rings as areas to avoid for a comparison patch |
+| **England Peat Status GHG and C storage** (Natural England's **2008 Peat Layer**, not the 2025 England Peat Map) | Natural England (ARM team, June–October 2008), from 1:50,000 BGS geology and the NSRI National Soils Map; "© BGS & NSRI". **Non-Commercial Government Licence** | Natural England open-data ArcGIS feature service `England_Peat_Status_GHG_and_C_Storage`, queried by bounding box (`download_peat_map.py`) | Peat extent from `PSL`: deep peaty soils (typically > 40 cm), shallow peaty soils (10–40 cm) and soils with peaty pockets (all three kept; only the first two occur in our box). Status flags used to exclude land: improved grassland (IMP), afforested (AFF), broadleaved and mixed woodland (WOD), and removed or developed (REM: landfill, quarries, urban areas and buffered roads) |
+| **England Peat Map: Peatland Restoration Register** | Natural England (compiled from EA, Nature for Climate grant scheme, Countryside Stewardship records) | Natural England ArcGIS feature service `England_Peat_Map_Peatland_Restoration_Register`, queried by bounding box (`download_peat_map.py`) | Restoration polygons and start dates (Priddicombe, Crowdy, Stanning Hill, Stannon South); point records plotted with 1 km rings as areas to avoid for a comparison patch |
 | **ESA WorldCover v200** (2021, 10 m) | ESA (Zanaga et al., 2022) | Earth Engine `ESA/WorldCover/v200` (`download_ancillary.py`) | Trees, open water and built-up areas in the mask |
 | **Dynamic World V1** (modal class and mean tree probability, 2023–24) | Google / World Resources Institute (Brown et al., 2022, *Scientific Data*) | Earth Engine `GOOGLE/DYNAMICWORLD/V1` | Downloaded but not used: labels ~25% of the box as trees, which is implausible |
 | **Copernicus GLO-30 DEM** | ESA / Copernicus | Earth Engine `COPERNICUS/DEM/GLO30_2024_1` | Elevation matching of the control patch (`make_study_areas.py`) |
 
-**To check:** the licence and required attribution for the England Peat Map layers (assumed Open Government Licence, not yet confirmed on Natural England's dataset pages), and the Zanaga and Brown citations before adding them to `references.bib`.
+Field definitions for the 2008 Peat Layer are in Natural England's "Peat data headers.xls", listed on the dataset's [data.gov.uk record](https://ckan.publishing.service.gov.uk/dataset/england-peat-status-ghg-and-c-storage). Two fields are easy to misread. `REM` covers all "removed or developed" peat, not only roads and tracks. `new_pho` is the "peat habitat of origin" (the habitat under which the uppermost peat probably formed), not current land use or vegetation.
+
+The newer **England Peat Map** (Natural England, 2025; OGL v3) models peaty-soil depth at 10 m and disagrees strongly with the 2008 layer in our box. The 2008 layer maps 18% of the box as deep peat and 65% as shallow; the 2025 depth model maps 69% as deep (≥ 40 cm) and 16% as shallow (10–40 cm). Nearly half the box (48%) is shallow in 2008 but deep in 2025 *(our computation, before any exclusions, in `../MoorlandMapping/`)*. So the "deep peat" criterion used to match the control patch depends on which map is used.
+
+**To check:** the licence and required attribution for the Peatland Restoration Register (assumed Open Government Licence, not yet confirmed), and the Zanaga and Brown citations before adding them to `references.bib`.
 
 ### Study areas
 
@@ -240,7 +244,7 @@ I didn't find any reports of moorland fires on Bodmin in 2023–2024. The arson 
 - ~~The extent and dates of the Priddacombe restoration.~~ Found in the Peatland Restoration Register (above). Still to do: look for it in the trend map.
 - Whether any conifer plantations in our box were felled in 2023–2024. Felling would show up as a large change in VV; compare with Google Earth or Sentinel-2 imagery.
 - ~~Mask out Crowdy Reservoir, Stannon Lake and the forestry blocks before mapping trends.~~ Done in `code/make_mask.py` (see **Ancillary data** above).
-- ~~Find a peat extent map to define a proper study boundary, instead of the bounding box.~~ England Peat Map peat extent, used in the mask.
+- ~~Find a peat extent map to define a proper study boundary, instead of the bounding box.~~ 2008 Peat Layer peat extent (England Peat Status GHG and C storage), used in the mask.
 - Choose a comparison patch clear of the restoration polygons and the 1 km rings around the point records (see the five points above).
 
 ## Notes on the literature and InSAR

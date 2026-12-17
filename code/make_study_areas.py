@@ -6,8 +6,10 @@ Treatment: pixels inside the Crowdy polygon of the Peatland Restoration Register
 
 Control: the same number of pixels, chosen from unmasked moor east of the Crowdy
 polygon, to match the treatment's peat type and elevation. Eligible pixels are:
-  - inside the peat mask (make_mask.py) and on deep peat in the England Peat Map,
-    because the treatment is ~95% deep peat ("poor fen" class);
+  - inside the peat mask (make_mask.py) and on deep peaty soil (`PSL`) in the 2008
+    Peat Layer, because the treatment is ~95% deep peat (its peat habitat of origin,
+    `new_pho`, is ~94% "Poor fens"). The 2025 England Peat Map's depth model maps
+    much more of the box as deep peat, so this criterion depends on the map used;
   - at least GAP_M from the Crowdy polygon, so the works themselves (which may
     extend beyond the mapped boundary) don't reach the control;
   - east of the Crowdy polygon's eastern edge;
